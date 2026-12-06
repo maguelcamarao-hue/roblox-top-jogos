@@ -346,7 +346,10 @@ function cleanName(n){
 }
 
 /* dados.js mais novo publicado pelo robo do GitHub (funciona em qualquer hospedagem) */
-const RAW_DADOS = "https://raw.githubusercontent.com/maguelcamarao-hue/roblox-top-jogos/main/dados.js";
+const REPO_OWNER = "maguelcamarao-hue";
+const REPO_NAME = "roblox-top-jogos";
+const RAW_DADOS = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/dados.js`;
+const API_DADOS = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/dados.js?ref=main`;
 
 function parseDados(txt){
   const fn = new Function("window", txt + "\nreturn window.ROBLOX_DATA;");
@@ -359,6 +362,20 @@ async function fetchDados(url){
   const res = await fetch(url, { cache: "no-store" });
   if (!res.ok) throw new Error("HTTP " + res.status);
   return parseDados(await res.text());
+}
+
+/* API do GitHub: sempre traz a versão mais nova (não passa pelo cache do CDN) */
+async function fetchDadosGithub(){
+  const res = await fetch(API_DADOS + "&t=" + Date.now(), {
+    cache: "no-store",
+    headers: { "Accept": "application/vnd.github+json" }
+  });
+  if (!res.ok) throw new Error("GitHub " + res.status);
+  const j = await res.json();
+  if (!j || !j.content) throw new Error("sem conteudo");
+  const bin = atob(String(j.content).replace(/\s/g, ""));
+  const bytes = Uint8Array.from(bin, ch => ch.charCodeAt(0));
+  return parseDados(new TextDecoder("utf-8").decode(bytes));
 }
 
 async function loadFromFile(){
@@ -386,13 +403,15 @@ async function refresh(silent){
       } catch {}
     }
 
-    // 2) dados.js mais novo que o robo publicou no GitHub
-    try {
-      const d = await fetchDados(RAW_DADOS + "?t=" + Date.now());
-      applyGames(d.games, d.updated);
-      if (!silent) toast("Ranking atualizado ✓ — " + ago(d.updated));
-      return;
-    } catch {}
+    // 2) dados.js mais novo que o robo publicou no GitHub (API = sem cache do CDN)
+    for (const fonte of [fetchDadosGithub, () => fetchDados(RAW_DADOS + "?t=" + Date.now())]) {
+      try {
+        const d = await fonte();
+        applyGames(d.games, d.updated);
+        if (!silent) toast("Ranking atualizado ✓ — " + ago(d.updated));
+        return;
+      } catch {}
+    }
 
     // 3) dados.js do próprio site (último recurso)
     await loadFromFile();
@@ -410,8 +429,13 @@ document.getElementById("sortBy").addEventListener("change", e => { state.sort =
 document.getElementById("refresh").addEventListener("click", () => refresh(false));
 
 /* confere sozinho de tempos em tempos (e ao voltar para a aba) para nunca ficar paradão */
-setInterval(() => refresh(true), 5 * 60 * 1000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(true); });
+function autoRefresh(){
+  const idade = Date.now() - new Date(state.updated).getTime();
+  if (!(idade > 8 * 60 * 1000)) return;   // já está recente, evita gastar requisições
+  refresh(true);
+}
+setInterval(autoRefresh, 10 * 60 * 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) autoRefresh(); });
 
 /* registra o clique em "Jogar" (só funciona quando o site roda no servidor local) */
 const CAN_LOG = !location.hostname.endsWith("github.io");
