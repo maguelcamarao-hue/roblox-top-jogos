@@ -345,56 +345,73 @@ function cleanName(n){
     .trim();
 }
 
+/* dados.js mais novo publicado pelo robo do GitHub (funciona em qualquer hospedagem) */
+const RAW_DADOS = "https://raw.githubusercontent.com/maguelcamarao-hue/roblox-top-jogos/main/dados.js";
+
+function parseDados(txt){
+  const fn = new Function("window", txt + "\nreturn window.ROBLOX_DATA;");
+  const d = fn({});
+  if (!d || !Array.isArray(d.games) || !d.games.length) throw new Error("dados vazios");
+  return d;
+}
+
+async function fetchDados(url){
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  return parseDados(await res.text());
+}
+
 async function loadFromFile(){
-  // recarrega dados.js gerado por atualizar-dados.ps1
-  await new Promise((resolve, reject) => {
-    const s = document.createElement("script");
-    s.src = "dados.js?t=" + Date.now();
-    s.onload = resolve;
-    s.onerror = () => reject(new Error("dados.js não carregou"));
-    document.head.appendChild(s);
-    setTimeout(resolve, 4000);
-  });
-  const d = window.ROBLOX_DATA;
-  if (!d || !Array.isArray(d.games) || !d.games.length) throw new Error("dados.js vazio");
+  const d = await fetchDados("dados.js?t=" + Date.now());
   applyGames(d.games, d.updated);
 }
 
-async function refresh(){
+async function refresh(silent){
   const btn = document.getElementById("refresh");
-  btn.disabled = true; btn.textContent = "Atualizando…";
-
-  const sources = ["/api/top", "/.netlify/functions/top"];
+  const rotulo = btn.textContent;
+  btn.disabled = true; if (!silent) btn.textContent = "Atualizando…";
 
   try{
-    // 1) servidor com proxy (local ou função na hospedagem) — dados ao vivo de verdade
-    for (const src of sources) {
+    // 1) servidor local com proxy — dados ao vivo de verdade
+    for (const src of ["/api/top", "/.netlify/functions/top"]) {
       try {
         const res = await fetch(src, { headers: { "Accept": "application/json" }, cache: "no-store" });
         if (!res.ok) continue;
         const data = await res.json();
         if (data && Array.isArray(data.games) && data.games.length) {
           applyGames(data.games, data.updated);
-          toast("Atualizado ao vivo do Roblox ✓");
+          if (!silent) toast("Atualizado ao vivo do Roblox ✓");
           return;
         }
       } catch {}
     }
 
-    // 2) arquivo dados.js (offline / hospedagem estática)
+    // 2) dados.js mais novo que o robo publicou no GitHub
+    try {
+      const d = await fetchDados(RAW_DADOS + "?t=" + Date.now());
+      applyGames(d.games, d.updated);
+      if (!silent) toast("Ranking atualizado ✓ — " + ago(d.updated));
+      return;
+    } catch {}
+
+    // 3) dados.js do próprio site (último recurso)
     await loadFromFile();
-    toast("Lista recarregada de dados.js (dados salvos). Ao vivo só com o servidor/proxy ligado.");
+    if (!silent) toast("Lista recarregada de dados.js (dados salvos).");
   }catch(err){
-    toast("Não consegui atualizar (" + err.message + ").");
+    if (!silent) toast("Não consegui atualizar (" + err.message + ").");
   }finally{
-    btn.disabled = false; btn.textContent = "↻ Atualizar";
+    btn.disabled = false; btn.textContent = rotulo;
   }
 }
 
 /* ---------- eventos ---------- */
 document.getElementById("q").addEventListener("input", e => { state.q = e.target.value; render(); });
 document.getElementById("sortBy").addEventListener("change", e => { state.sort = e.target.value; render(); });
-document.getElementById("refresh").addEventListener("click", refresh);
+document.getElementById("refresh").addEventListener("click", () => refresh(false));
+
+/* confere sozinho de tempos em tempos (e ao voltar para a aba) para nunca ficar paradão */
+setInterval(() => refresh(true), 5 * 60 * 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(true); });
 
 /* registra o clique em "Jogar" (só funciona quando o site roda no servidor local) */
 const CAN_LOG = !location.hostname.endsWith("github.io");
