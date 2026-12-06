@@ -2,7 +2,7 @@ name: Atualizar dados do Roblox
 
 on:
   schedule:
-    - cron: "23 */6 * * *"   # a cada 6 horas (UTC)
+    - cron: "*/10 * * * *"   # a cada 10 minutos (UTC) — mantém o ranking sempre fresco
   workflow_dispatch:
 
 permissions:
