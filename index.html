@@ -85,6 +85,7 @@
   .thumb img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block}
   .gname{font-weight:600;line-height:1.25;min-width:0}
   .gname a{color:inherit;text-decoration:none}
+  .mrank{display:none;width:16px;place-items:center;font-weight:800;font-size:13px;color:var(--muted);flex:0 0 auto}
   .gname a:hover{text-decoration:underline}
   .gname small{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .chip{display:inline-block;padding:5px 10px;border-radius:999px;font-size:12px;
@@ -121,14 +122,40 @@
     .stats{grid-template-columns:repeat(2,1fr)}
     .col-genre,.col-rate{display:none}
   }
-  @media (max-width:560px){
-    .wrap{padding:26px 14px 60px}
+
+  /* ---------- celular: tabela vira lista de cartoes ---------- */
+  @media (max-width:700px){
+    .wrap{padding:26px 12px 60px}
+    thead{display:none}
+    .panel{background:transparent;border:0;backdrop-filter:none;border-radius:0}
+    table,tbody,tr,td{display:block;width:100%}
+    tbody tr{
+      display:grid;
+      grid-template-columns:minmax(0,1fr) auto;
+      grid-template-areas:"game players" "play play";
+      align-items:center;
+      gap:7px 10px;
+      background:linear-gradient(180deg,var(--card),var(--card2));
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px;
+      margin-bottom:10px;
+    }
+    tbody tr:hover{background:linear-gradient(180deg,var(--card),var(--card2))}
+    td{padding:0}
     .col-pos{display:none}
-    .game{min-width:0}
-    .thumb{width:46px;height:46px}
-    td{padding:10px 12px}
-    .play-btn{padding:9px 10px}
-    .ptxt{display:none}
+    .col-game{grid-area:game;min-width:0}
+    .col-players{grid-area:players;text-align:right}
+    .col-play{grid-area:play;justify-self:stretch;width:auto;text-align:left;white-space:normal}
+    .col-play .play-btn{width:100%;justify-content:center;padding:10px 14px}
+    .game{min-width:0;gap:11px}
+    .thumb{width:48px;height:48px;border-radius:12px}
+    .gname{font-size:15px}
+    .players{font-size:15px}
+    .mrank{display:inline-grid}
+    .dupe{display:none}
+    .empty{padding:24px}
+    .foot{font-size:12px}
   }
 </style>
 </head>
@@ -244,19 +271,20 @@ function render(){
     return `
     <tr>
       <td class="rank col-pos">${typeof pos === "string" ? `<span class="medal">${pos}</span>` : pos}</td>
-      <td>
+      <td class="col-game">
         <div class="game">
+          <span class="mrank">${pos}</span>
           <div class="thumb" style="background:${bg}">
             <span class="ini">${escapeHtml(ini)}</span>${img}
           </div>
           <div class="gname">
             <a href="${gameUrl(g)}" target="_blank" rel="noopener">${escapeHtml(g.name)}</a>
-            <small>${escapeHtml(g.genre || "Outros")} · ${nf.format(g.players)} jogando</small>
+            <small>${escapeHtml(g.genre || "Outros")}<span class="dupe"> · ${nf.format(g.players)} jogando</span></small>
           </div>
         </div>
       </td>
       <td class="col-genre"><span class="chip">${escapeHtml(g.genre || "Outros")}</span></td>
-      <td><span class="players">${nf.format(g.players)}</span> <small>agora</small></td>
+      <td class="col-players"><span class="players">${nf.format(g.players)}</span> <small>agora</small></td>
       <td class="col-rate">
         <div class="rate">
           <div class="bar"><i style="width:${r ?? 0}%"></i></div>

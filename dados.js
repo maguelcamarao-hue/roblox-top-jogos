@@ -1,40 +1,40 @@
 /* Gerado automaticamente por scripts/atualizar.js - nao edite a mao */
 window.ROBLOX_DATA = {
-  "updated": "2026-12-06T02:49:29.358Z",
+  "updated": "2026-12-06T02:53:33.034Z",
   "games": [
     {
       "name": "Adopt Me!",
-      "players": 1252714,
+      "players": 1261336,
       "universeId": 383310974,
       "placeId": 920587237,
       "genre": "Roleplay & Avatar Sim",
-      "up": 9685208,
-      "dn": 1518698,
+      "up": 9685247,
+      "dn": 1518697,
       "icon": "https://tr.rbxcdn.com/180DAY-2a39f46e46f75d0615422e4bb883b6cf/150/150/Image/Png/noFilter"
     },
     {
       "name": "Steal An Egg",
-      "players": 932725,
+      "players": 913909,
       "universeId": 10563114921,
       "placeId": 107778070777162,
       "genre": "Simulation",
-      "up": 4445025,
-      "dn": 430035,
+      "up": 4445130,
+      "dn": 430062,
       "icon": "https://tr.rbxcdn.com/180DAY-9fab7b04a7ddaa0238d4ba743321af5c/150/150/Image/Png/noFilter"
     },
     {
       "name": "Blox Fruits",
-      "players": 535451,
+      "players": 536249,
       "universeId": 994732206,
       "placeId": 2753915549,
       "genre": "RPG",
-      "up": 12953703,
-      "dn": 1075800,
+      "up": 12953739,
+      "dn": 1075806,
       "icon": "https://tr.rbxcdn.com/180DAY-8c9483d381a2da30608e6b1bce490bef/150/150/Image/Png/noFilter"
     },
     {
       "name": "Brookhaven RP",
-      "players": 487305,
+      "players": 485934,
       "universeId": 1686885941,
       "placeId": 4924922222,
       "genre": "Roleplay & Avatar Sim",
@@ -44,7 +44,7 @@ window.ROBLOX_DATA = {
     },
     {
       "name": "99 Nights in the Forest",
-      "players": 252635,
+      "players": 252724,
       "universeId": 7326934954,
       "placeId": 79546208627805,
       "genre": "Survival",
@@ -54,7 +54,7 @@ window.ROBLOX_DATA = {
     },
     {
       "name": "Pet Simulator 99!",
-      "players": 229828,
+      "players": 230270,
       "universeId": 3317771874,
       "placeId": 8737899170,
       "genre": "Simulation",
@@ -64,27 +64,27 @@ window.ROBLOX_DATA = {
     },
     {
       "name": "Snipe For Animals",
-      "players": 196422,
+      "players": 196463,
       "universeId": 10776692342,
       "placeId": 134649509355224,
       "genre": "Simulation",
-      "up": 64196,
-      "dn": 2453,
+      "up": 64324,
+      "dn": 2458,
       "icon": "https://tr.rbxcdn.com/180DAY-caff863df90c35293773b276f7f734cf/150/150/Image/Png/noFilter"
     },
     {
       "name": "Murder Mystery 2",
-      "players": 178925,
+      "players": 178528,
       "universeId": 66654135,
       "placeId": 142823291,
       "genre": "Survival",
-      "up": 11011466,
-      "dn": 1118130,
+      "up": 11011510,
+      "dn": 1118134,
       "icon": "https://tr.rbxcdn.com/180DAY-3ac5af325970a745b0156a5358174169/150/150/Image/Png/noFilter"
     },
     {
       "name": "RIVALS",
-      "players": 178509,
+      "players": 177963,
       "universeId": 6035872082,
       "placeId": 17625359962,
       "genre": "Shooter",
@@ -94,17 +94,17 @@ window.ROBLOX_DATA = {
     },
     {
       "name": "Jujutsu Shenanigans",
-      "players": 128365,
+      "players": 128136,
       "universeId": 3508322461,
       "placeId": 9391468976,
       "genre": "Action",
-      "up": 2778937,
-      "dn": 443082,
+      "up": 2778961,
+      "dn": 443090,
       "icon": "https://tr.rbxcdn.com/180DAY-e27277bbda2ba2efdb47a1863df2da3d/150/150/Image/Png/noFilter"
     },
     {
       "name": "Hyper Realistic Ragdoll",
-      "players": 123089,
+      "players": 122809,
       "universeId": 10773618503,
       "placeId": 101277003916102,
       "genre": "Simulation",
@@ -114,7 +114,7 @@ window.ROBLOX_DATA = {
     },
     {
       "name": "Fisch [NORTHSTAR CRASH]",
-      "players": 118688,
+      "players": 118938,
       "universeId": 5750914919,
       "placeId": 16732694052,
       "genre": "Simulation",
@@ -124,7 +124,7 @@ window.ROBLOX_DATA = {
     },
     {
       "name": "Throw Food For Animals",
-      "players": 116031,
+      "players": 116167,
       "universeId": 10766972131,
       "placeId": 120219252362013,
       "genre": "Simulation",
@@ -134,7 +134,7 @@ window.ROBLOX_DATA = {
     },
     {
       "name": "Fish It!",
-      "players": 107368,
+      "players": 105262,
       "universeId": 6701277882,
       "placeId": 121864768012064,
       "genre": "Simulation",
@@ -144,7 +144,7 @@ window.ROBLOX_DATA = {
     },
     {
       "name": "Dandy's World [1.0]",
-      "players": 97660,
+      "players": 97490,
       "universeId": 5569032992,
       "placeId": 16116270224,
       "genre": "Survival",
@@ -154,7 +154,7 @@ window.ROBLOX_DATA = {
     },
     {
       "name": "Toilet Tower Defense",
-      "players": 94532,
+      "players": 94688,
       "universeId": 4778845442,
       "placeId": 13775256536,
       "genre": "Strategy",
@@ -164,17 +164,17 @@ window.ROBLOX_DATA = {
     },
     {
       "name": "Anime Crusaders X",
-      "players": 92086,
+      "players": 92092,
       "universeId": 7660436108,
       "placeId": 107573139811370,
       "genre": "Strategy",
-      "up": 447270,
+      "up": 447299,
       "dn": 8912,
       "icon": "https://tr.rbxcdn.com/180DAY-4085ede8997c22cb9565b295449f3e7e/150/150/Image/Png/noFilter"
     },
     {
       "name": "Catalog Avatar Creator",
-      "players": 84984,
+      "players": 85201,
       "universeId": 2711375305,
       "placeId": 7041939546,
       "genre": "Shopping",
@@ -184,7 +184,7 @@ window.ROBLOX_DATA = {
     },
     {
       "name": "Steal a Brainrot",
-      "players": 80063,
+      "players": 80111,
       "universeId": 7709344486,
       "placeId": 109983668079237,
       "genre": "Simulation",
@@ -194,7 +194,7 @@ window.ROBLOX_DATA = {
     },
     {
       "name": "Murderers VS Sheriffs",
-      "players": 76375,
+      "players": 76068,
       "universeId": 7219654364,
       "placeId": 135856908115931,
       "genre": "Action",
@@ -204,17 +204,17 @@ window.ROBLOX_DATA = {
     },
     {
       "name": "Anime Adventures",
-      "players": 74040,
+      "players": 74435,
       "universeId": 3183403065,
       "placeId": 8304191830,
       "genre": "Strategy",
-      "up": 778787,
+      "up": 778791,
       "dn": 67269,
       "icon": "https://tr.rbxcdn.com/180DAY-7a2da7e256e1d9c5eb1991d31271d054/150/150/Image/Png/noFilter"
     },
     {
       "name": "The Strongest Battlegrounds",
-      "players": 71696,
+      "players": 71903,
       "universeId": 3808081382,
       "placeId": 10449761463,
       "genre": "Action",
@@ -224,37 +224,27 @@ window.ROBLOX_DATA = {
     },
     {
       "name": "Volleyball Legends",
-      "players": 69590,
+      "players": 69426,
       "universeId": 6931042565,
       "placeId": 73956553001240,
       "genre": "Sports & Racing",
-      "up": 2681394,
-      "dn": 138528,
+      "up": 2681434,
+      "dn": 138532,
       "icon": "https://tr.rbxcdn.com/180DAY-1db45092e8060a10e04b46db872a47e8/150/150/Image/Png/noFilter"
     },
     {
       "name": "Draw Me!",
-      "players": 65746,
+      "players": 65356,
       "universeId": 7628118889,
       "placeId": 80898524797320,
       "genre": "Party & Casual",
-      "up": 138577,
-      "dn": 20647,
+      "up": 138710,
+      "dn": 20695,
       "icon": "https://tr.rbxcdn.com/180DAY-16a7432390fd43a938acea762dc094e8/150/150/Image/Png/noFilter"
     },
     {
-      "name": "Forsaken",
-      "players": 60467,
-      "universeId": 6331902150,
-      "placeId": 18687417158,
-      "genre": "Survival",
-      "up": 2445670,
-      "dn": 453791,
-      "icon": "https://tr.rbxcdn.com/180DAY-612bff2d8e5d47bcea9e8bacbde8e45b/150/150/Image/Png/noFilter"
-    },
-    {
       "name": "Bee Swarm Simulator",
-      "players": 60442,
+      "players": 60538,
       "universeId": 601130232,
       "placeId": 1537690962,
       "genre": "Simulation",
@@ -263,8 +253,18 @@ window.ROBLOX_DATA = {
       "icon": "https://tr.rbxcdn.com/180DAY-179d98906814942ca4c9ba6e09930d71/150/150/Image/Png/noFilter"
     },
     {
+      "name": "Forsaken",
+      "players": 60363,
+      "universeId": 6331902150,
+      "placeId": 18687417158,
+      "genre": "Survival",
+      "up": 2445670,
+      "dn": 453791,
+      "icon": "https://tr.rbxcdn.com/180DAY-612bff2d8e5d47bcea9e8bacbde8e45b/150/150/Image/Png/noFilter"
+    },
+    {
       "name": "Practical Basketball",
-      "players": 57557,
+      "players": 57483,
       "universeId": 7529591378,
       "placeId": 80681221431821,
       "genre": "Sports & Racing",
@@ -274,7 +274,7 @@ window.ROBLOX_DATA = {
     },
     {
       "name": "Sol's RNG x Ado",
-      "players": 56882,
+      "players": 56899,
       "universeId": 5361032378,
       "placeId": 15532962292,
       "genre": "Simulation",
@@ -284,22 +284,22 @@ window.ROBLOX_DATA = {
     },
     {
       "name": "untitled monkey game",
-      "players": 55758,
+      "players": 56051,
       "universeId": 10777305926,
       "placeId": 78203199643918,
       "genre": "Survival",
-      "up": 36036,
-      "dn": 7851,
+      "up": 36082,
+      "dn": 7853,
       "icon": "https://tr.rbxcdn.com/180DAY-2106d6541ceff7281515e8b57fd72055/150/150/Image/Png/noFilter"
     },
     {
       "name": "Dress To Impress",
-      "players": 55035,
+      "players": 54771,
       "universeId": 5203828273,
       "placeId": 15101393044,
       "genre": "Roleplay & Avatar Sim",
-      "up": 4112238,
-      "dn": 429803,
+      "up": 4112249,
+      "dn": 429806,
       "icon": "https://tr.rbxcdn.com/180DAY-daa1d38bb3d80b8712b78b236f194b3d/150/150/Image/Png/noFilter"
     }
   ]
