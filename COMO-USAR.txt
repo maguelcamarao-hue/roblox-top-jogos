@@ -1,0 +1,39 @@
+# TOP JOGOS DO ROBLOX — site no GitHub Pages
+
+Site com a tabela dos jogos mais jogados do Roblox agora, com foto,
+gênero, jogadores online, avaliação e botão **▶ Jogar**.
+
+## Como funciona
+
+- `index.html` — o site (estático, sem dependências)
+- `dados.js` — lista de jogos + links das fotos, gravada automaticamente
+- `scripts/atualizar.js` — busca os dados no Roblox e regrava `dados.js`
+- `.github/workflows/atualizar.yml` — GitHub Action que roda o script
+  **de 6 em 6 horas** e commita o `dados.js` atualizado
+
+Depois de cada commit, o GitHub Pages reconstrói o site sozinho.
+
+## Rodar a atualização na mão
+
+No GitHub: aba **Actions** → "Atualizar dados do Roblox" → **Run workflow**.
+
+Localmente (precisa Node):
+
+```
+node scripts/atualizar.js
+```
+
+## Botão "↻ Atualizar" na página
+
+Recarrega o `dados.js` publicado. Como o navegador bloqueia chamadas
+diretas à API do Roblox (CORS), o número "ao vivo no clique" só existe
+com um proxy; no GitHub Pages o site usa o `dados.js` do último
+commit — que o robô já mantém atualizado de 6 em 6 horas.
+
+## Observações
+
+- O GitHub desativa agendamentos de repositórios sem atividade por
+  ~60 dias. Se parar de atualizar, abra a aba Actions e rode uma vez
+  (ou faça um commit qualquer) para reativar.
+- As fotos vêm do CDN oficial do Roblox, com fallback para iniciais.
+- Clicar no nome abre a página do jogo; "Jogar" abre o app do Roblox.
