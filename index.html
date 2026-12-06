@@ -179,7 +179,7 @@
 
   <div class="foot">
     <span>Fonte: Roblox — "Top Playing Now" (explore-api) + fotos oficiais (thumbnails). Números flutuam durante o dia.</span>
-    <span id="stamp"></span>
+    <span id="footRight"><span id="stamp"></span> · <span id="visits" hidden></span></span>
   </div>
 </div>
 
@@ -373,6 +373,20 @@ document.querySelectorAll("thead th.sortable").forEach(th => {
 });
 
 render();
+
+/* ---------- contador de visitas (simples, sem cookies) ---------- */
+(async () => {
+  try {
+    const r = await fetch("https://abacus.jasoncameron.dev/hit/maguelcamarao-hue/site", { cache: "no-store" });
+    if (!r.ok) return;
+    const j = await r.json();
+    const n = Number(j.value);
+    if (!Number.isFinite(n)) return;
+    const el = document.getElementById("visits");
+    el.textContent = "👀 " + n.toLocaleString("pt-BR") + (n === 1 ? " visita" : " visitas");
+    el.hidden = false;
+  } catch (_) { /* sem contador, sem problema */ }
+})();
 </script>
 </body>
 </html>
