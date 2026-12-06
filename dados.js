@@ -1,25 +1,25 @@
 /* Gerado automaticamente por scripts/atualizar.js - nao edite a mao */
 window.ROBLOX_DATA = {
-  "updated": "2026-12-06T14:01:02.968Z",
+  "updated": "2026-12-06T14:02:01.646Z",
   "games": [
     {
       "name": "Adopt Me!",
-      "players": 1613393,
+      "players": 1614405,
       "universeId": 383310974,
       "placeId": 920587237,
       "genre": "Roleplay & Avatar Sim",
-      "up": 9687303,
-      "dn": 1518753,
+      "up": 9687352,
+      "dn": 1518750,
       "icon": "https://tr.rbxcdn.com/180DAY-2a39f46e46f75d0615422e4bb883b6cf/150/150/Image/Png/noFilter"
     },
     {
       "name": "Steal An Egg",
-      "players": 1014074,
+      "players": 1090407,
       "universeId": 10563114921,
       "placeId": 107778070777162,
       "genre": "Simulation",
-      "up": 4451552,
-      "dn": 430689,
+      "up": 4451670,
+      "dn": 430703,
       "icon": "https://tr.rbxcdn.com/180DAY-9fab7b04a7ddaa0238d4ba743321af5c/150/150/Image/Png/noFilter"
     },
     {
@@ -34,7 +34,7 @@ window.ROBLOX_DATA = {
     },
     {
       "name": "Brookhaven RP",
-      "players": 568331,
+      "players": 570755,
       "universeId": 1686885941,
       "placeId": 4924922222,
       "genre": "Roleplay & Avatar Sim",
@@ -48,8 +48,8 @@ window.ROBLOX_DATA = {
       "universeId": 7326934954,
       "placeId": 79546208627805,
       "genre": "Survival",
-      "up": 5630764,
-      "dn": 589452,
+      "up": 5630806,
+      "dn": 589456,
       "icon": "https://tr.rbxcdn.com/180DAY-56bf01c094511178285e3dadfcf02d81/150/150/Image/Png/noFilter"
     },
     {
@@ -58,8 +58,8 @@ window.ROBLOX_DATA = {
       "universeId": 3317771874,
       "placeId": 8737899170,
       "genre": "Simulation",
-      "up": 3087543,
-      "dn": 171681,
+      "up": 3087538,
+      "dn": 171680,
       "icon": "https://tr.rbxcdn.com/180DAY-18b3347e5c3369039cb504950345cc68/150/150/Image/Png/noFilter"
     },
     {
@@ -94,7 +94,7 @@ window.ROBLOX_DATA = {
     },
     {
       "name": "Hyper Realistic Ragdoll",
-      "players": 140484,
+      "players": 141017,
       "universeId": 10773618503,
       "placeId": 101277003916102,
       "genre": "Simulation",
@@ -108,7 +108,7 @@ window.ROBLOX_DATA = {
       "universeId": 10766972131,
       "placeId": 120219252362013,
       "genre": "Simulation",
-      "up": 300270,
+      "up": 300304,
       "dn": 19450,
       "icon": "https://tr.rbxcdn.com/180DAY-4597ad7eaea7903bfa7250e85cddb84a/150/150/Image/Png/noFilter"
     },
@@ -118,8 +118,8 @@ window.ROBLOX_DATA = {
       "universeId": 5750914919,
       "placeId": 16732694052,
       "genre": "Simulation",
-      "up": 3135470,
-      "dn": 313909,
+      "up": 3135435,
+      "dn": 313908,
       "icon": "https://tr.rbxcdn.com/180DAY-f4f46e60ba461aedad5a7a6fbed5e872/150/150/Image/Png/noFilter"
     },
     {
@@ -128,18 +128,18 @@ window.ROBLOX_DATA = {
       "universeId": 3508322461,
       "placeId": 9391468976,
       "genre": "Action",
-      "up": 2779946,
-      "dn": 443270,
+      "up": 2779920,
+      "dn": 443269,
       "icon": "https://tr.rbxcdn.com/180DAY-e27277bbda2ba2efdb47a1863df2da3d/150/150/Image/Png/noFilter"
     },
     {
       "name": "Toilet Tower Defense",
-      "players": 108549,
+      "players": 108050,
       "universeId": 4778845442,
       "placeId": 13775256536,
       "genre": "Strategy",
-      "up": 1442099,
-      "dn": 225009,
+      "up": 1441967,
+      "dn": 225014,
       "icon": "https://tr.rbxcdn.com/180DAY-3be176c652831ed56fdb06338c377cde/150/150/Image/Png/noFilter"
     },
     {
@@ -148,18 +148,18 @@ window.ROBLOX_DATA = {
       "universeId": 7709344486,
       "placeId": 109983668079237,
       "genre": "Simulation",
-      "up": 15559427,
-      "dn": 2725755,
+      "up": 15559459,
+      "dn": 2725766,
       "icon": "https://tr.rbxcdn.com/180DAY-e508b0b97a32e994fa91222cc637b377/150/150/Image/Png/noFilter"
     },
     {
       "name": "Anime Crusaders X",
-      "players": 93610,
+      "players": 93616,
       "universeId": 7660436108,
       "placeId": 107573139811370,
       "genre": "Strategy",
-      "up": 449200,
-      "dn": 8935,
+      "up": 449159,
+      "dn": 8934,
       "icon": "https://tr.rbxcdn.com/180DAY-4085ede8997c22cb9565b295449f3e7e/150/150/Image/Png/noFilter"
     },
     {
@@ -174,11 +174,11 @@ window.ROBLOX_DATA = {
     },
     {
       "name": "Fish It!",
-      "players": 82233,
+      "players": 82144,
       "universeId": 6701277882,
       "placeId": 121864768012064,
       "genre": "Simulation",
-      "up": 1352761,
+      "up": 1352760,
       "dn": 280313,
       "icon": "https://tr.rbxcdn.com/180DAY-2ae5346dd3aae0145682a2808aaea9ad/150/150/Image/Png/noFilter"
     },
@@ -188,8 +188,8 @@ window.ROBLOX_DATA = {
       "universeId": 10775691788,
       "placeId": 128516664027669,
       "genre": "Simulation",
-      "up": 12129,
-      "dn": 843,
+      "up": 12171,
+      "dn": 845,
       "icon": "https://tr.rbxcdn.com/180DAY-514febb090502dc8cc840826df260a14/150/150/Image/Png/noFilter"
     },
     {
@@ -218,13 +218,13 @@ window.ROBLOX_DATA = {
       "universeId": 601130232,
       "placeId": 1537690962,
       "genre": "Simulation",
-      "up": 3071222,
-      "dn": 140300,
+      "up": 3071212,
+      "dn": 140301,
       "icon": "https://tr.rbxcdn.com/180DAY-179d98906814942ca4c9ba6e09930d71/150/150/Image/Png/noFilter"
     },
     {
       "name": "The Strongest Battlegrounds",
-      "players": 68857,
+      "players": 68501,
       "universeId": 3808081382,
       "placeId": 10449761463,
       "genre": "Action",
@@ -238,8 +238,8 @@ window.ROBLOX_DATA = {
       "universeId": 6931042565,
       "placeId": 73956553001240,
       "genre": "Sports & Racing",
-      "up": 2682167,
-      "dn": 138609,
+      "up": 2682182,
+      "dn": 138608,
       "icon": "https://tr.rbxcdn.com/180DAY-1db45092e8060a10e04b46db872a47e8/150/150/Image/Png/noFilter"
     },
     {
@@ -264,7 +264,7 @@ window.ROBLOX_DATA = {
     },
     {
       "name": "Evade",
-      "players": 60973,
+      "players": 61087,
       "universeId": 3647333358,
       "placeId": 9872472334,
       "genre": "Survival",
@@ -278,7 +278,7 @@ window.ROBLOX_DATA = {
       "universeId": 6739698191,
       "placeId": 93978595733734,
       "genre": "Survival",
-      "up": 856961,
+      "up": 856945,
       "dn": 65524,
       "icon": "https://tr.rbxcdn.com/180DAY-09da8a9c4c14139a7c5af5890a36787e/150/150/Image/Png/noFilter"
     },
@@ -298,8 +298,8 @@ window.ROBLOX_DATA = {
       "universeId": 5361032378,
       "placeId": 15532962292,
       "genre": "Simulation",
-      "up": 1463266,
-      "dn": 135913,
+      "up": 1463258,
+      "dn": 135915,
       "icon": "https://tr.rbxcdn.com/180DAY-2dde6bce6c382535fe11413d0cd68b45/150/150/Image/Png/noFilter"
     }
   ]
