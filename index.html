@@ -110,6 +110,7 @@
   .col-play{text-align:right;width:1%;white-space:nowrap}
 
   .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12.5px;margin-top:16px}
+  .privacy{flex-basis:100%;margin:0;opacity:.7;font-size:12px}
   .toast{
     position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
     background:#1c2030;border:1px solid #333a55;color:var(--txt);padding:12px 16px;border-radius:12px;
@@ -207,7 +208,7 @@
   <div class="foot">
     <span>Fonte: Roblox — "Top Playing Now" (explore-api) + fotos oficiais (thumbnails). Números flutuam durante o dia.</span>
     <span id="footRight"><span id="stamp"></span> · <span id="visits" hidden></span></span>
-  </div>
+    <span class="privacy">Ao clicar em ▶ Jogar registramos o jogo, a hora e o navegador — sem cookies.</span>  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -292,7 +293,9 @@ function render(){
         </div>
       </td>
       <td class="col-play">
-        <a class="play-btn" href="${playUrl(g)}" target="_blank" rel="noopener" title="Abrir o Roblox e entrar em ${escapeHtml(g.name)}">
+        <a class="play-btn" href="${playUrl(g)}" target="_blank" rel="noopener"
+           data-game="${escapeHtml(g.name)}" data-place="${g.placeId || ""}"
+           title="Abrir o Roblox e entrar em ${escapeHtml(g.name)}">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           <span class="ptxt">Jogar</span>
         </a>
@@ -392,6 +395,26 @@ async function refresh(){
 document.getElementById("q").addEventListener("input", e => { state.q = e.target.value; render(); });
 document.getElementById("sortBy").addEventListener("change", e => { state.sort = e.target.value; render(); });
 document.getElementById("refresh").addEventListener("click", refresh);
+
+/* registra o clique em "Jogar" (só funciona quando o site roda no servidor local) */
+const CAN_LOG = !location.hostname.endsWith("github.io");
+const privacyNote = document.querySelector(".privacy");
+if (privacyNote && !CAN_LOG) privacyNote.hidden = true;
+
+document.getElementById("rows").addEventListener("click", (e) => {
+  const a = e.target.closest("a.play-btn");
+  if (!a || !CAN_LOG) return;
+  try {
+    const payload = JSON.stringify({
+      game: a.dataset.game,
+      placeId: a.dataset.place,
+      screen: innerWidth + "x" + innerHeight,
+      when: new Date().toISOString()
+    });
+    if (navigator.sendBeacon) navigator.sendBeacon("/api/log", payload);
+    else fetch("/api/log", { method: "POST", body: payload, keepalive: true }).catch(() => {});
+  } catch (_) { /* nunca atrapalha o clique */ }
+});
 document.querySelectorAll("thead th.sortable").forEach(th => {
   th.addEventListener("click", () => {
     state.sort = th.dataset.sort;
